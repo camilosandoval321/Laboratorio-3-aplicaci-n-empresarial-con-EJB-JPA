@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1"
+    xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+                        http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+
+    <persistence-unit name="StudentPU" transaction-type="JTA">
+        <!--
+            IMPORTANTE: Cambia 'jdbc/__default' por el nombre JNDI exacto
+            de tu Connection Pool en GlassFish 4.1.
+            (Admin Console -> Resources -> JDBC -> Connection Pools)
+        -->
+        <jta-data-source>jdbc/__default</jta-data-source>
+
+        <class>com.camilo.model.Student</class>
+        <class>com.camilo.model.Course</class>
+
+        <properties>
+            <!-- Crea las tablas si no existen -->
+            <property name="eclipselink.ddl-generation"             value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+            <property name="eclipselink.logging.level"              value="FINE"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>

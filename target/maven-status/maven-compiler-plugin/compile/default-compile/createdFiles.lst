@@ -1,0 +1,8 @@
+com\camilo\model\Student.class
+com\camilo\dao\StudentDao.class
+com\camilo\dao\CourseDao.class
+com\camilo\model\Course.class
+com\camilo\dao\CourseDaoLocal.class
+com\camilo\controller\StudentServlet.class
+com\camilo\dao\StudentDaoLocal.class
+com\camilo\controller\CourseServlet.class
